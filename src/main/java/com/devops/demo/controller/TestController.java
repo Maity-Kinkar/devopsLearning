@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 
 @RestController
@@ -20,7 +21,7 @@ public class TestController {
 
     @GetMapping(value = "/test")
     public ResponseEntity<String> test(){
-        LOGGER.info("receive call at {}",  LocalTime.now().format(formatter));
+        LOGGER.info("receive call at {}",  LocalTime.now(ZoneId.of("Asia/Kolkata")).format(formatter));
         return ResponseEntity.ok("hello world");
     }
 }
