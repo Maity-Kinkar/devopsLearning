@@ -8,16 +8,19 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 
 @RestController
 @RequestMapping
 public class TestController {
 
     private final Logger LOGGER =  LoggerFactory.getLogger(TestController.class);
+    private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss");
 
     @GetMapping(value = "/test")
     public ResponseEntity<String> test(){
-        LOGGER.info("receive call at {}",  LocalDateTime.now());
+        LOGGER.info("receive call at {}",  LocalTime.now().format(formatter));
         return ResponseEntity.ok("hello world");
     }
 }
