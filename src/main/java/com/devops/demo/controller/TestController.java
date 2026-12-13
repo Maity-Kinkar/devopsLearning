@@ -1,5 +1,7 @@
 package com.devops.demo.controller;
 
+import com.devops.demo.util.DateTimeUtil;
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
@@ -14,14 +16,16 @@ import java.time.format.DateTimeFormatter;
 
 @RestController
 @RequestMapping
+@RequiredArgsConstructor
 public class TestController {
 
     private final Logger LOGGER =  LoggerFactory.getLogger(TestController.class);
-    private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss");
+    private final DateTimeUtil dateTimeUtil;
+
 
     @GetMapping(value = "/test")
     public ResponseEntity<String> test(){
-        LOGGER.info("receive call at {}",  LocalTime.now(ZoneId.of("Asia/Kolkata")).format(formatter));
+        LOGGER.info("receive call at {}", dateTimeUtil.getLocalTime() );
         return ResponseEntity.ok("hello world");
     }
 }
