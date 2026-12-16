@@ -1,9 +1,6 @@
 
 pipeline {
     agent any
-    tools{
-        jdk 'JDK21'
-    }
 
     options {
         skipStagesAfterUnstable()
@@ -24,14 +21,11 @@ pipeline {
                 sh 'mvn -version'
                 sh './mvnw -version'
             }
-        }    
-        
+        }
         stage('Build') {
             steps {
                 sh '''
-                    chmod +x mvnw
-                    ./mvnw -version
-                    ./mvnw -B -DskipTests clean package
+                    mvn -B -DskipTests clean package
                 '''
             }
         }
