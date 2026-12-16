@@ -22,7 +22,6 @@ pipeline {
             steps {
                 sh 'java -version'
                 sh 'mvn -version'
-                sh './mvnw -version'
             }
         }    
         
@@ -30,6 +29,7 @@ pipeline {
             steps {
                 sh '''
                     chmod +x mvnw
+                    ./mvnw -version
                     ./mvnw -B -DskipTests clean package
                 '''
             }
