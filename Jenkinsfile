@@ -1,6 +1,9 @@
 
 pipeline {
     agent any
+    tools{
+        jdk 'JDK21'
+    }
 
     options {
         skipStagesAfterUnstable()
@@ -14,6 +17,14 @@ pipeline {
     }
 
     stages {
+
+        stage('Check versions'){
+            steps {
+                sh 'java -version'
+                sh 'mvn -version'
+            }
+        }    
+        
         stage('Build') {
             steps {
                 sh '''
